@@ -1,9 +1,9 @@
 import requests
 
-def fetch_data():
-    url="https://api.freeapi.app/api/v1/public/randomusers/user/random"
-    response=requests.get(url)
-    api=response.json()
+def fetch_users():
+    url = f"https://api.freeapi.app/api/v1/public/randomusers/user/random"
+    response = requests.get(url)
+    api = response.json()
     if response.status_code == 200:
         user_data=api['data']
         user_name=user_data['login']['username']
@@ -15,13 +15,16 @@ def fetch_data():
         return user_name,name,phone,age,country,gender
     else:
         raise Exception("FAILED TO FETCH DATA")
-    
+
 def main():
+    count=5
+    print(f"{'Name':20} {'Username':15} {'Phone':15} {'Age':5} {'Country':15} {'Gender':10}")
+    print("-" * 80)
+    for _ in range(count):
         try:
-            user_name,name,phone,age,country,gender=fetch_data()
-            print(f"Name: {name}\nUsername: {user_name}\nPhone: {phone}\nAge: {age}\nCountry: {country}\nGender: {gender}")
+            user_name,name,phone,age,country,gender = fetch_users()
+            print(f"{name:20} {user_name:15} {phone:15} {age:<5} {country:15} {gender:10}")
         except Exception as e:
-            print(str(e))
+            print(f"Error fetching user data: {e}")
 if __name__ == "__main__":
     main()
-
