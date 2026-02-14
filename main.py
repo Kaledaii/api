@@ -17,13 +17,13 @@ def fetch_users():
         raise Exception("FAILED TO FETCH DATA")
 
 def main():
-    count=5
-    print(f"{'Name':20} {'Username':15} {'Phone':15} {'Age':5} {'Country':15} {'Gender':10}")
-    print("-" * 80)
-    for _ in range(count):
+    count=int(input("Enter the number of  users to fetch: "))
+    print(f"{'S.No.':5} {'Name':20} {'Username':20} {'Phone':20} {'Age':5} {'Country':15} {'Gender':10}")
+    print("-" * 90)
+    for i in range(count):
         try:
             user_name,name,phone,age,country,gender = fetch_users()
-            print(f"{name:20} {user_name:15} {phone:15} {age:<5} {country:15} {gender:10}")
+            print(f"{i+1:<5} {name:20} {user_name:20} {phone:20} {age:<5} {country:15} {gender:10}")
         except Exception as e:
             print(f"Error fetching user data: {e}")
 if __name__ == "__main__":
